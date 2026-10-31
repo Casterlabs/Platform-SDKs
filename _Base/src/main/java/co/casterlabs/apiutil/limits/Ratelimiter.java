@@ -62,10 +62,10 @@ public class Ratelimiter {
         if (resetAfter > now) {
             // It can't be Epoch Seconds. Unless it's decades in the future. We'll assume
             // it's milliseconds since that's improbable for a ratelimit.
-            resetAfter = now - resetAfter;
+            resetAfter = resetAfter - now;
         } else if (resetAfter > now / 1000) {
             // It can't be Seconds. Unless it's decades.... Yada yada.
-            resetAfter = now - resetAfter * 1000 /*s->ms*/;
+            resetAfter = resetAfter * 1000 /*s->ms*/ - now;
         } else {
             // Has to be seconds.
             resetAfter *= 1000 /*s->ms*/;
