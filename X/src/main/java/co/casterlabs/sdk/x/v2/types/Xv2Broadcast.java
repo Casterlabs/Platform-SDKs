@@ -3,7 +3,10 @@ package co.casterlabs.sdk.x.v2.types;
 import org.jetbrains.annotations.Nullable;
 
 import co.casterlabs.rakurai.json.annotating.JsonClass;
+import co.casterlabs.rakurai.json.annotating.JsonDeserializationMethod;
+import co.casterlabs.rakurai.json.annotating.JsonExclude;
 import co.casterlabs.rakurai.json.annotating.JsonField;
+import co.casterlabs.rakurai.json.element.JsonElement;
 import lombok.ToString;
 
 @ToString
@@ -24,11 +27,8 @@ public class Xv2Broadcast {
     @JsonField("state")
     public final @Nullable String state = null;
 
-    /**
-     * Broadcast title/status text.
-     */
-    @JsonField("status")
-    public final @Nullable String status = null;
+    @JsonField("title")
+    public final @Nullable String title = null;
 
     @JsonField("twitter_user_id")
     public final @Nullable String twitterUserId = null;
@@ -96,15 +96,21 @@ public class Xv2Broadcast {
     @JsonField("available_for_replay")
     public final @Nullable Boolean availableForReplay = null;
 
-    /**
-     * Known values: 0 = Default / legacy 1 = Chat disabled 2 = Everyone 3 =
-     * Verified accounts 4 = Accounts followed by broadcaster 5 = Broadcaster's
-     * subscribers
-     */
-    @JsonField("chat_option")
-    public final @Nullable Integer chatOption = null;
-
     @JsonField("has_moderation")
     public final @Nullable Boolean hasModeration = null;
+
+    public final @JsonExclude @Nullable Xv2ChatOption chatOption = null;
+
+    @JsonDeserializationMethod("chat_option")
+    private void $deserialize_chat_option(JsonElement e) {
+        if (!e.isJsonNumber()) {
+            return; // Ignore invalid values.
+        }
+
+        try {
+            Xv2ChatOption value = Xv2ChatOption.values()[e.getAsNumber().intValue()];
+            Xv2Broadcast.class.getDeclaredField("chatOption").set(this, value);
+        } catch (IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException | ArrayIndexOutOfBoundsException ignored) {}
+    }
 
 }

@@ -10,11 +10,8 @@ public class Xv2StreamSource {
     public final String id = null;
     public final String name = null;
 
-    @JsonField("broadcast_id")
-    public final String broadcastId = null;
-
-    @JsonField("rtmp_region")
-    public final String rtmpRegion = null;
+    @JsonField("region")
+    public final String region = null;
 
     @JsonField("rtmp_url")
     public final String rtmpUrl = null;
@@ -22,8 +19,8 @@ public class Xv2StreamSource {
     @JsonField("rtmps_url")
     public final String rtmpsUrl = null;
 
-    @JsonField("rtmp_stream_key")
-    public final String rtmpStreamKey = null;
+//    @JsonField("stream_key")
+//    public final String streamKey = null;
 
     @JsonField("is_stream_active")
     public final Boolean isStreamActive = null;

@@ -17,7 +17,6 @@ import lombok.experimental.Accessors;
 @Setter
 @Accessors(chain = true, fluent = true)
 public class Xv2GetStreamSourceRequest extends AuthenticatedWebRequest<Xv2StreamSource, Xv2Auth> {
-    private String userId;
     private String sourceId;
 
     public Xv2GetStreamSourceRequest(@NonNull Xv2Auth auth) {
@@ -26,21 +25,20 @@ public class Xv2GetStreamSourceRequest extends AuthenticatedWebRequest<Xv2Stream
 
     @Override
     protected Xv2StreamSource execute() throws ApiException, ApiAuthException, IOException {
-        assert this.userId != null : "userId must be set";
         assert this.sourceId != null : "sourceId must be set";
 
-        String url = String.format("https://api.x.com/2/users/%s/sources/%s", this.userId, this.sourceId);
+        String url = String.format("https://api.x.com/2/sources/%s", this.sourceId);
 
         return _ApiHelper.request(
             HttpRequest.newBuilder(URI.create(url)),
             this.auth,
             ResponseHolder.class
-        ).source;
+        ).data;
     }
 
     @JsonClass(exposeAll = true)
     private static class ResponseHolder {
-        public final Xv2StreamSource source = null;
+        public final Xv2StreamSource data = null;
 
     }
 

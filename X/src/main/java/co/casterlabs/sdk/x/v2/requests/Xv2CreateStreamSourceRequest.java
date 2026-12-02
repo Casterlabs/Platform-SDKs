@@ -19,7 +19,6 @@ import lombok.experimental.Accessors;
 @Setter
 @Accessors(chain = true, fluent = true)
 public class Xv2CreateStreamSourceRequest extends AuthenticatedWebRequest<Xv2StreamSource, Xv2Auth> {
-    private String userId;
     private String name;
     private String region;
 
@@ -29,7 +28,6 @@ public class Xv2CreateStreamSourceRequest extends AuthenticatedWebRequest<Xv2Str
 
     @Override
     protected Xv2StreamSource execute() throws ApiException, ApiAuthException, IOException {
-        assert this.userId != null : "userId must be set";
         assert this.name != null : "name must be set";
         assert this.region != null : "region must be set";
 
@@ -37,7 +35,7 @@ public class Xv2CreateStreamSourceRequest extends AuthenticatedWebRequest<Xv2Str
             .put("name", this.name)
             .put("region", this.region);
 
-        String url = String.format("https://api.x.com/2/users/%s/sources", this.userId);
+        String url = "https://api.x.com/2/sources";
 
         return _ApiHelper.request(
             HttpRequest.newBuilder(URI.create(url))
@@ -45,12 +43,12 @@ public class Xv2CreateStreamSourceRequest extends AuthenticatedWebRequest<Xv2Str
                 .header("Content-Type", "application/json"),
             this.auth,
             ResponseHolder.class
-        ).source;
+        ).data;
     }
 
     @JsonClass(exposeAll = true)
     private static class ResponseHolder {
-        public final Xv2StreamSource source = null;
+        public final Xv2StreamSource data = null;
 
     }
 

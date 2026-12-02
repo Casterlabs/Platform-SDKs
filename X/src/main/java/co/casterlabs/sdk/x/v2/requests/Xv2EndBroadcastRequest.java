@@ -17,7 +17,6 @@ import lombok.experimental.Accessors;
 @Setter
 @Accessors(chain = true, fluent = true)
 public class Xv2EndBroadcastRequest extends AuthenticatedWebRequest<Void, Xv2Auth> {
-    private String userId;
     private String broadcastId;
 
     public Xv2EndBroadcastRequest(@NonNull Xv2Auth auth) {
@@ -26,13 +25,12 @@ public class Xv2EndBroadcastRequest extends AuthenticatedWebRequest<Void, Xv2Aut
 
     @Override
     protected Void execute() throws ApiException, ApiAuthException, IOException {
-        assert this.userId != null : "userId must be set";
         assert this.broadcastId != null : "broadcastId must be set";
 
         JsonObject body = new JsonObject()
             .put("state", "END");
 
-        String url = String.format("https://api.x.com/2/users/%s/broadcasts/%s/state", this.userId, this.broadcastId);
+        String url = String.format("https://api.x.com/2/broadcasts/%s/state", this.broadcastId);
 
         _ApiHelper.request(
             HttpRequest.newBuilder(URI.create(url))

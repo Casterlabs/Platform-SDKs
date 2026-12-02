@@ -17,28 +17,24 @@ import lombok.experimental.Accessors;
 @Setter
 @Accessors(chain = true, fluent = true)
 public class Xv2ListBroadcastsRequest extends AuthenticatedWebRequest<Xv2Broadcast[], Xv2Auth> {
-    private String userId;
-
     public Xv2ListBroadcastsRequest(@NonNull Xv2Auth auth) {
         super(auth);
     }
 
     @Override
     protected Xv2Broadcast[] execute() throws ApiException, ApiAuthException, IOException {
-        assert this.userId != null : "userId must be set";
-
-        String url = String.format("https://api.x.com/2/users/%s/broadcasts", this.userId);
+        String url = "https://api.x.com/2/broadcasts";
 
         return _ApiHelper.request(
             HttpRequest.newBuilder(URI.create(url)),
             this.auth,
             ResponseHolder.class
-        ).broadcasts;
+        ).data;
     }
 
     @JsonClass(exposeAll = true)
     private static class ResponseHolder {
-        public final Xv2Broadcast[] broadcasts = null;
+        public final Xv2Broadcast[] data = null;
 
     }
 
