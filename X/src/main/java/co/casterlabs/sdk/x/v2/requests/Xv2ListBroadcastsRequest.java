@@ -17,6 +17,7 @@ import lombok.experimental.Accessors;
 @Setter
 @Accessors(chain = true, fluent = true)
 public class Xv2ListBroadcastsRequest extends AuthenticatedWebRequest<Xv2Broadcast[], Xv2Auth> {
+
     public Xv2ListBroadcastsRequest(@NonNull Xv2Auth auth) {
         super(auth);
     }
