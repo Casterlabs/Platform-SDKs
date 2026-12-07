@@ -99,6 +99,9 @@ public class Xv2Broadcast {
     @JsonField("has_moderation")
     public final @Nullable Boolean hasModeration = null;
 
+    @JsonField("live_category_id")
+    public final @Nullable String liveCategoryId = null;
+
     public final @JsonExclude @Nullable Xv2ChatOption chatOption = null;
 
     @JsonDeserializationMethod("chat_option")
