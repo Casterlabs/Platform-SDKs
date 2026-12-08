@@ -24,7 +24,7 @@ public class Xv2ListBroadcastsRequest extends AuthenticatedWebRequest<Xv2Broadca
 
     @Override
     protected Xv2Broadcast[] execute() throws ApiException, ApiAuthException, IOException {
-        String url = "https://api.x.com/2/broadcasts?broadcast.fields=available_for_replay,broadcast_id,chat_option,created_at_ms,end_ms,height,id,image_url,image_url_medium,image_url_small,is_high_latency,language,live_category_id,media_key,scheduled_end_ms,scheduled_start_ms,share_url,source_id,start_ms,state,title,total_watched,total_watching,tweet_id,twitter_user_id,updated_at_ms,widt";
+        String url = "https://api.x.com/2/broadcasts?broadcast.fields=available_for_replay,broadcast_id,chat_option,created_at_ms,end_ms,height,id,image_url,image_url_medium,image_url_small,is_high_latency,language,live_category_id,media_key,scheduled_end_ms,scheduled_start_ms,share_url,source_id,start_ms,state,title,total_watched,total_watching,tweet_id,twitter_user_id,updated_at_ms,width";
 
         return _ApiHelper.request(
             HttpRequest.newBuilder(URI.create(url)),
