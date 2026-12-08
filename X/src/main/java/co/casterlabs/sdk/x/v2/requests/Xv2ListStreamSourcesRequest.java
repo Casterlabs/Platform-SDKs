@@ -26,11 +26,13 @@ public class Xv2ListStreamSourcesRequest extends AuthenticatedWebRequest<Xv2Stre
     protected Xv2StreamSource[] execute() throws ApiException, ApiAuthException, IOException {
         String url = "https://api.x.com/2/sources";
 
-        return _ApiHelper.request(
+        Xv2StreamSource[] result = _ApiHelper.request(
             HttpRequest.newBuilder(URI.create(url)),
             this.auth,
             ResponseHolder.class
         ).data;
+
+        return result == null ? new Xv2StreamSource[0] : result;
     }
 
     @JsonClass(exposeAll = true)
