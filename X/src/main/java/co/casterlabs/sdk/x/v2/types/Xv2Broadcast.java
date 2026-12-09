@@ -1,5 +1,7 @@
 package co.casterlabs.sdk.x.v2.types;
 
+import java.lang.reflect.Field;
+
 import org.jetbrains.annotations.Nullable;
 
 import co.casterlabs.rakurai.json.annotating.JsonClass;
@@ -112,7 +114,10 @@ public class Xv2Broadcast {
 
         try {
             Xv2ChatOption value = Xv2ChatOption.values()[e.getAsNumber().intValue()];
-            Xv2Broadcast.class.getDeclaredField("chatOption").set(this, value);
+
+            Field field = Xv2Broadcast.class.getDeclaredField("chatOption");
+            field.setAccessible(true);
+            field.set(this, value);
         } catch (IllegalArgumentException | IllegalAccessException | NoSuchFieldException | SecurityException | ArrayIndexOutOfBoundsException ignored) {}
     }
 
